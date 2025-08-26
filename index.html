@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mathan Kumar Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+
+      /* Full background image */
+      background: url('kk.jpg') no-repeat center center fixed;
+      background-size: cover;
+
+      /* Optional dark overlay effect to improve text contrast */
+      background-color: rgba(0, 0, 0, 0.4);
+      background-blend-mode: overlay;
+      color: white; /* set default text color white for contrast */
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0f172a;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      transition: transform 0.3s ease-in-out;
+      z-index: 1000; /* above background */
+    }
+
+    .sidebar img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: block;
+      margin: auto;
+      object-fit: cover;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin: 10px 0;
+    }
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 6px;
+    }
+    .sidebar a:hover {
+      background: #1e293b;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 250px;
+      padding: 40px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.9); /* slightly opaque white bg for readability */
+      color: #0f172a; /* text color for main content */
+      min-height: 100vh;
+      transition: margin-left 0.3s ease-in-out;
+      border-radius: 24px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      overflow: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero {
+      background: url('mk.jpg') center/cover no-repeat;
+      padding: 100px;
+      border-radius: 52px;
+      color: white;
+      text-align: center;
+      background-blend-mode: overlay;
+      background-color: rgba(0, 0, 0, 0.3);
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: #b91c1c;
+    }
+
+    /* Sections styling */
+    section {
+      margin-bottom: 50px;
+    }
+    section h2 {
+      margin-bottom: 20px;
+      border-bottom: 2px solid #dc2626;
+      padding-bottom: 5px;
+      color: #b91c1c;
+    }
+    .bio-container {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 12px;
+      color: #0f172a;
+    }
+
+    .bio-item {
+      margin-bottom: 10px;
+    }
+    .bio-label {
+      font-weight: bold;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #dc2626;
+    }
+    ul {
+      list-style-type: disc;
+      margin-left: 20px;
+    }
+
+    /* Portfolio internal nav */
+    #portfolio nav {
+      margin: 20px 0;
+    }
+    #portfolio nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    #portfolio nav a:hover {
+      color: #dc2626;
+    }
+
+    /* Services */
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .service-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      flex: 1 1 200px;
+      color: #0f172a;
+      text-align: center;
+    }
+    .service-card .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: #0f172a;
+      color: white;
+      padding: 10px 15px;
+      font-size: 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+        border-radius: 0;
+        padding: 20px;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger Button -->
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <img src="mm.jpg" alt="Flower Profile" /> <!-- Flower image for profile -->
+    <h2>Mathan Kumar</h2>
+    <a href="#home" onclick="toggleSidebar()">🏠 Home</a>
+    <a href="#about" onclick="toggleSidebar()">👤 About</a>
+    <a href="#resume" onclick="toggleSidebar()">📄 Resume</a>
+    <a href="#portfolio" onclick="toggleSidebar()">📸 Portfolio</a>
+    <a href="#services" onclick="toggleSidebar()">💼 Services</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>Hello, I’m Mathan</h1>
+      <p>BCA Student • Web Developer</p>
+      <a href="#resume" class="btn">Go to resume</a>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>Hello! I’m Mathan Kumar M, a passionate and dedicated BCA student with a strong enthusiasm for technology and innovation. From the very beginning of my academic journey, I’ve always been fascinated by how computers and the web can be used to solve real-world problems and improve lives. Over time, I’ve cultivated not only a solid foundation in web development, programming, and problem-solving, but also a mindset that thrives on continuous growth and adaptation to emerging technologies.
+
+      I enjoy transforming innovative ideas into intuitive, user-friendly interfaces that provide seamless experiences for users. My curiosity constantly drives me to explore new domains—whether it’s diving deep into front-end design, learning the intricacies of back-end development, or keeping up with the latest industry trends. I strongly believe that technology is a tool to create meaningful change, and I’m motivated to craft logical, impactful solutions that make a real difference in people’s daily lives.
+
+      Beyond academics, I actively engage myself in self-learning, mini-projects, and creative problem-solving challenges. Each project I take on enhances my ability to think critically and approach problems with innovative solutions. My long-term goal is to become a proficient and versatile developer, contributing to the tech industry by building applications that are not only functional but also accessible, efficient, and impactful.
+
+      Through my journey as a BCA student, I aim to develop a robust understanding of computer science concepts, sharpen my practical coding skills, and evolve into a professional who can confidently tackle challenges in the ever-changing world of technology. With determination, curiosity, and a passion for innovation, I’m committed to making a meaningful contribution to the field of software development and shaping a better digital future.
+      </p>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume">
+      <h2>Resume</h2>
+      <div class="bio-container">
+        <h1>📄 Resume</h1>
+        <div class="section-title">Personal Information</div>
+        <div class="bio-item"><span class="bio-label">Name:</span> <span class="bio-value">Mathan Kumar M</span></div>
+        <div class="bio-item"><span class="bio-label">Date of Birth:</span> <span class="bio-value">11 December 2006</span></div>
+        <div class="bio-item"><span class="bio-label">Gender:</span> <span class="bio-value">Male</span></div>
+        <div class="bio-item"><span class="bio-label">Age:</span> <span class="bio-value">19 Years (as of 2025)</span></div>
+        <div class="bio-item"><span class="bio-label">Nationality:</span> <span class="bio-value">Indian</span></div>
+        <div class="bio-item"><span class="bio-label">Religion / Caste:</span> <span class="bio-value">[Optional]</span></div>
+        <div class="bio-item"><span class="bio-label">Marital Status:</span> <span class="bio-value">Single</span></div>
+        <div class="bio-item"><span class="bio-label">Languages Known:</span> <span class="bio-value">Tamil, English</span></div>
+
+        <div class="section-title">Contact Details</div>
+        <div class="bio-item"><span class="bio-label">Address:</span> 
+          <span class="bio-value">
+            DOOR NO: 137, PUDHU COLONY,<br>
+            PATTALAMMAN KOVIL STREET,<br>
+            15 VELAMPALAYAM, Tiruppur,<br>
+            PO: 15 Velampalayam, DIST: Tiruppur,<br>
+            Tamil Nadu – 641652
+          </span>
+        </div>
+        <div class="bio-item"><span class="bio-label">Contact Number:</span> <span class="bio-value">+91 7358244174</span></div>
+        <div class="bio-item"><span class="bio-label">Email ID:</span> <span class="bio-value"><a href="mailto:jananim880@gmail.com">jananim880@gmail.com</a></span></div>
+
+        <div class="section-title">Family Details</div>
+        <div class="bio-item"><span class="bio-label">Father’s Name:</span> <span class="bio-value">Mr. Murugan P</span></div>
+        <div class="bio-item"><span class="bio-label">Mother’s Name:</span> <span class="bio-value">Mrs. Naga Jothi M</span></div>
+
+        <div class="section-title">Educational Qualification</div>
+        <div class="bio-item">Bachelor of Computer Applications (BCA) – Chikkanna Government Arts College, Tiruppur</div>
+        <div class="bio-item">Schooling: [Add 10th & 12th details here]</div>
+
+        <div class="section-title">Skills & Competencies</div>
+        <ul>
+          <li>Web Development (HTML, CSS, JavaScript)</li>
+          <li>Responsive Design & UI Development</li>
+          <li>Problem Solving & Logical Thinking</li>
+          <li>Git & GitHub</li>
+          <li>Creativity & Teamwork</li>
+        </ul>
+
+        <div class="section-title">Hobbies & Interests</div>
+        <ul>
+          <li>Coding & Mini Project Development</li>
+          <li>Participating in Hackathons & Tech Events</li>
+          <li>Exploring New Technologies</li>
+          <li>Volunteering in College Tech Club</li>
+          <li>Reading & Continuous Learning</li>
+        </ul>
+
+        <div class="section-title">Objective</div>
+        <p>
+          To explore opportunities where I can apply my creativity, technical knowledge, and problem-solving skills while continuously learning and contributing to the success of the team and organization.
+        </p>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <header>
+        <h1>Mathan Kumar M</h1>
+        <p>BCA Student | Web Developer | Problem Solver</p>
+      </header>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>
+          Hello! I'm <b>Mathan Kumar M</b>, a passionate BCA student with a knack for transforming innovative ideas into intuitive and user-friendly interfaces.
+          With a strong foundation in web development and problem-solving, I thrive on crafting logical solutions that make a tangible impact. 
+          My curiosity drives me to continuously learn and expand my skill set while staying updated with the latest industry trends.
+        </p>
+      </section>
+
+      <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <ul>
+          <li>Web Development (HTML, CSS, JavaScript)</li>
+          <li>Responsive UI Design</li>
+          <li>Problem Solving & Logical Thinking</li>
+          <li>Git & GitHub</li>
+          <li>Creativity & Teamwork</li>
+        </ul>
+      </section>
+
+      <section id="education" class="education">
+        <h2>Education</h2>
+        <p><b>Bachelor of Computer Applications (BCA)</b> – Chikkanna Government Arts College, Tiruppur</p>
+        <p>Schooling: [Add 10th & 12th details]</p>
+      </section>
+
+      <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <ul>
+          <li>Portfolio Website (This one 🚀)</li>
+          <li>Mini Web Applications</li>
+          <li>Responsive Design Experiments</li>
+          <li>[Add more projects as you complete them]</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <p><b>Address:</b> DOOR NO 137, PUDHU COLONY, Tiruppur, Tamil Nadu – 641652</p>
+        <p><b>Phone:</b> +91 7358244174</p>
+        <p><b>Email:</b> <a href="mailto:jananim880@gmail.com">jananim880@gmail.com</a></p>
+      </section>
+
+      <footer>
+        <p>© 2025 Mathan Kumar M | All Rights Reserved</p>
+      </footer>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2>Services</h2>
+      <div class="services-container">
+        <div class="service-card">
+          <div class="icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Building responsive and modern websites using HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Designing clean and user-friendly interfaces for websites and mobile apps.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">⚡</div>
+          <h3>Problem Solving</h3>
+          <p>Creating logical and optimized solutions for real-world challenges.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">📱</div>
+          <h3>Mini Projects</h3>
+          <p>Developing small applications to practice creativity and technical skills.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
+
